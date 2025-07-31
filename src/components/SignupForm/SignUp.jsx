@@ -39,7 +39,7 @@ function SignUp() {
           console.log(values);
         }}
       >
-        {({ errors, touched }) => (
+        {({ errors, touched, setTouched, validateForm }) => (
           <Form>
             {page === 0 ? (
               <PersonalInfo errors={errors} touched={touched} />
@@ -57,7 +57,8 @@ function SignUp() {
             >
               Prev
             </button>
-            {page === pageTitle.length - 1 ? (
+
+            {/* {page === pageTitle.length - 1 ? (
               <button type="submit">Submit</button>
             ) : (
               <button
@@ -66,10 +67,46 @@ function SignUp() {
               >
                 Next
               </button>
-            )}
+            )} */}
+
+<button
+  type="button"
+  onClick={async () => {
+    // Mark all current step fields as touched
+    if (page === 0) {
+      setTouched({
+        firstName: true,
+        lastName: true,
+        email: true,
+      });
+    } else if (page === 1) {
+      setTouched({
+        city: true,
+      });
+    } else if (page === 2) {
+      setTouched({
+        password: true,
+        confirmPassword: true,
+      });
+    }
+
+    // Validate form
+    const formErrors = await validateForm();
+    if (Object.keys(formErrors).length === 0) {
+      setPage((current) => current + 1);
+    }
+  }}
+>
+  Next
+</button>
+
+
+{page === pageTitle.length - 1 && <button type="submit">Submit</button>}
+
           </Form>
         )}
       </Formik>
+      
     </div>
   );
 }

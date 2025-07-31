@@ -7,6 +7,10 @@ function ProfilePicture({ errors, touched }) {
     <div>
       <Field type="text" name="city" placeholder="city"></Field>
       {touched.city && errors.city && <p>{errors.city}</p>}
+
+
+
+      
     </div>
   );
 }
