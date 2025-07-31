@@ -13,7 +13,7 @@ function SignUp() {
     firstName: "",
     lastName: "",
     email: "",
-    image: "",
+    city: "",
     password: "",
     confirmPassword: "",
   };
@@ -34,7 +34,7 @@ function SignUp() {
       <Formik
         initialValues={initialValues}
         validationSchema={signUpValidation[page]}
-        // validateOnMount={false}
+        validateOnMount={false}
         onSubmit={(values) => {
           console.log(values);
         }}
@@ -44,7 +44,7 @@ function SignUp() {
             {page === 0 ? (
               <PersonalInfo errors={errors} touched={touched} />
             ) : page === 1 ? (
-              <ProfilePicture />
+              <ProfilePicture errors={errors} touched={touched} />
             ) : page === 2 ? (
               <Password errors={errors} touched={touched} />
             ) : (
