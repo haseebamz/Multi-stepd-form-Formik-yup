@@ -29,7 +29,7 @@ function SignUp() {
   };
 
   return (
-    <div>
+    <div className="form-wrapper" >
       <h1>{renderPageTitle()}</h1>
       <Formik
         initialValues={initialValues}
@@ -51,25 +51,17 @@ function SignUp() {
               ""
             )}
 
-            <button
+<div className="button-group">
+            <button className="btn"
               disabled={page === 0}
               onClick={() => setPage((current) => current - 1)}
             >
               Prev
             </button>
 
-            {/* {page === pageTitle.length - 1 ? (
-              <button type="submit">Submit</button>
-            ) : (
-              <button
-                type="button"
-                onClick={() => setPage((current) => current + 1)}
-              >
-                Next
-              </button>
-            )} */}
+      
 
-            <button
+            <button className="btn"
               type="button"
               disabled={page === pageTitle.length - 1}
               onClick={async () => {
@@ -102,8 +94,10 @@ function SignUp() {
             </button>
 
             {page === pageTitle.length - 1 && (
-              <button type="submit">Submit</button>
+              <button type="submit" className="btn">Submit</button>
             )}
+
+            </div>
           </Form>
         )}
       </Formik>

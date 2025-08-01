@@ -4,17 +4,17 @@ import * as Yup from "yup";
 
 export const signUpValidation = [
   Yup.object({
-    // firstName: Yup.string()
-    //   .min(3, "Too short")
-    //   .max(15, "Too long")
-    //   .required("First Name is required !"),
-    // lastName: Yup.string()
-    //   .min(3, "Too short")
-    //   .max(15, "Too long")
-    //   .required("Last Name is required !"),
-    // email: Yup.string()
-    //   .email("Please enter a valid email")
-    //   .required("Email is required"),
+    firstName: Yup.string()
+      .min(3, "Too short")
+      .max(15, "Too long")
+      .required("First Name is required !"),
+    lastName: Yup.string()
+      .min(3, "Too short")
+      .max(15, "Too long")
+      .required("Last Name is required !"),
+    email: Yup.string()
+      .email("Please enter a valid email")
+      .required("Email is required"),
   }),
   Yup.object({
     image: Yup.string().required("Image is required"),

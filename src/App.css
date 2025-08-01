@@ -1,97 +1,165 @@
-/* Reset layout */
 body {
   margin: 0;
   font-family: "Segoe UI", sans-serif;
-  background-color: #f9f9f9;
+  background-color: #eef1f7;
   color: #333;
 }
 
-/* Container */
-form {
-  max-width: 500px;
-  margin: 40px auto;
-  padding: 2rem;
-  background-color: #fff;
-  border-radius: 12px;
-  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.1);
+/* Main Container */
+.form-wrapper {
+  max-width: 520px;
+  margin: 60px auto;
+  background: #ffffff;
+  padding: 2.5rem 3rem;
+  border-radius: 16px;
+  box-shadow: 0 12px 36px rgba(0, 0, 0, 0.07);
+  transition: all 0.3s ease;
 }
 
-h1 {
+.form-title {
   text-align: center;
-  font-size: 2rem;
-  margin-bottom: 1.5rem;
-  color: #222;
+  font-size: 2.2rem;
+  margin-bottom: 2rem;
+  font-weight: 600;
+  color: #1f2937;
 }
 
-/* Inputs */
-input[type="text"],
-input[type="email"],
-input[type="password"],
-input[type="file"] {
+/* Input Fields */
+.input-field {
   width: 100%;
-  padding: 12px 16px;
-  margin-bottom: 1rem;
+  padding: 14px 18px;
   font-size: 1rem;
-  border: 1px solid #ccc;
-  border-radius: 8px;
-  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+  border: 1px solid #d1d5db;
+  border-radius: 10px;
+  margin-bottom: 1.3rem;
+  transition: 0.3s;
+  background: #f9fafb;
 }
 
-input:focus {
+.input-field:focus {
   outline: none;
-  border-color: #646cff;
-  box-shadow: 0 0 0 3px rgba(100, 108, 255, 0.2);
+  border-color: #6366f1;
+  box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.25);
+  background: #fff;
 }
 
-/* Buttons */
-button {
-  padding: 10px 18px;
-  margin: 0.5rem 0.5rem 0 0;
-  border: none;
-  border-radius: 8px;
-  font-size: 1rem;
-  font-weight: 500;
-  background-color: #646cff;
-  color: #fff;
+/* File Input Styling */
+.file-input {
+  margin-top: 1rem;
+}
+
+/* Image Upload Avatar Style */
+.avatar-wrapper {
+    display: flex
+;
+    flex-direction: column;
+    justify-content: center;
+    margin-bottom: 1.8rem;
+    align-items: center;
+
+}
+
+.avatar-label {
+  position: relative;
+  width: 150px;
+  height: 150px;
+  border-radius: 50%;
+  overflow: hidden;
   cursor: pointer;
-  transition: background-color 0.25s;
+  border: 3px solid #6366f1;
+  transition: transform 0.3s ease;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.1);
 }
 
-button:hover {
-  background-color: #4e54d6;
+.avatar-label:hover {
+  transform: scale(1.03);
 }
 
-button[disabled] {
-  background-color: #ccc;
-  cursor: not-allowed;
-}
-
-/* Image preview */
-img {
-  display: block;
-  max-width: 150px;
-  max-height: 150px;
+.avatar-image {
+  width: 100%;
+  height: 100%;
   object-fit: cover;
-  margin: 10px auto;
-  border-radius: 8px;
-  border: 2px solid #e1e1e1;
+  display: block;
+  border-radius: 50%;
+}
+
+.camera-overlay {
+  position: absolute;
+  bottom: 0;
+  width: 100%;
+  background: rgba(31, 41, 55, 0.7);
+  color: white;
+  font-size: 1.1rem;
+  text-align: center;
+  padding: 10px 0;
+  transition: 0.3s;
+}
+
+.avatar-label:hover .camera-overlay {
+  background: rgba(99, 102, 241, 0.85);
+}
+
+.avatar-input {
+  display: none;
 }
 
 /* Error Messages */
-p {
-  color: #e63946;
+.error-text {
+  color: #ef4444;
   font-size: 0.9rem;
-  margin-top: -10px;
+  text-align: center;
+  margin-top: -6px;
   margin-bottom: 10px;
+  display: block;
+  text-align: left;
+}
+
+/* Button Group */
+.button-group {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 2rem;
+}
+
+.btn {
+  padding: 12px 20px;
+  border: none;
+  border-radius: 10px;
+  font-size: 1rem;
+  font-weight: 600;
+  background-color: #6366f1;
+  color: #fff;
+  cursor: pointer;
+  transition: background-color 0.3s ease, transform 0.2s ease;
+}
+
+.btn:hover {
+  background-color: #4f46e5;
+  transform: translateY(-1px);
+}
+
+.btn:disabled {
+  background-color: #cbd5e1;
+  cursor: not-allowed;
 }
 
 /* Responsive */
 @media screen and (max-width: 600px) {
-  form {
-    padding: 1.5rem;
+  .form-wrapper {
+    padding: 1.8rem;
   }
 
-  h1 {
-    font-size: 1.5rem;
+  .form-title {
+    font-size: 1.8rem;
+  }
+
+  .avatar-label {
+    width: 120px;
+    height: 120px;
+  }
+
+  .btn {
+    font-size: 0.95rem;
+    padding: 10px 16px;
   }
 }
