@@ -13,7 +13,7 @@ function SignUp() {
     firstName: "",
     lastName: "",
     email: "",
-    city: "",
+    image: "",
     password: "",
     confirmPassword: "",
   };
@@ -29,7 +29,7 @@ function SignUp() {
   };
 
   return (
-    <div>
+    <div className="form-wrapper" >
       <h1>{renderPageTitle()}</h1>
       <Formik
         initialValues={initialValues}
@@ -39,34 +39,65 @@ function SignUp() {
           console.log(values);
         }}
       >
-        {({ errors, touched }) => (
+        {({ errors, touched, setTouched, validateForm, setFieldValue }) => (
           <Form>
             {page === 0 ? (
               <PersonalInfo errors={errors} touched={touched} />
             ) : page === 1 ? (
-              <ProfilePicture errors={errors} touched={touched} />
+              <ProfilePicture errors={errors} touched={touched} setFieldValue={setFieldValue} />
             ) : page === 2 ? (
               <Password errors={errors} touched={touched} />
             ) : (
               ""
             )}
 
-            <button
+<div className="button-group">
+            <button className="btn"
               disabled={page === 0}
               onClick={() => setPage((current) => current - 1)}
             >
               Prev
             </button>
-            {page === pageTitle.length - 1 ? (
-              <button type="submit">Submit</button>
-            ) : (
-              <button
-                type="button"
-                onClick={() => setPage((current) => current + 1)}
-              >
-                Next
-              </button>
+
+      
+
+            <button className="btn"
+              type="button"
+              disabled={page === pageTitle.length - 1}
+              onClick={async () => {
+                // Mark all current step fields as touched
+                if (page === 0) {
+                  setTouched({
+                    firstName: true,
+                    lastName: true,
+                    email: true,
+                  });
+                } else if (page === 1) {
+                  setTouched({
+                    image: true,
+                  });
+                } else if (page === 2) {
+                  setTouched({
+                    password: true,
+                    confirmPassword: true,
+                  });
+                }
+
+                // Validate form
+                const formErrors = await validateForm();
+                if (Object.keys(formErrors).length === 0) {
+                  setPage((current) => current + 1);
+                }
+              }}
+            >
+              Next
+            </button>
+
+            {page === pageTitle.length - 1 && (
+              <button type="submit" className="btn">Submit</button>
             )}
+
+            </div>
           </Form>
         )}
       </Formik>

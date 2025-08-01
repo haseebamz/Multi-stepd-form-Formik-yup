@@ -9,11 +9,11 @@ import * as Yup from "yup";
 function Password({ errors, touched }) {
   return (
     <div>
-      <Field name="password" type="password" placeholder="Set password" />
-      {touched.password && errors.password && <p>{errors.password}</p>}
+      <Field className="input-field" name="password" type="password" placeholder="Set password" />
+      {touched.password && errors.password && <p className="error-text">{errors.password}</p>}
 
-      <Field name="confirmPassword" type="password" placeholder="Confirm password" />
-      {touched.confirmPassword && errors.confirmPassword && <p>{errors.confirmPassword}</p>}
+      <Field className="input-field"  name="confirmPassword" type="password" placeholder="Confirm password" />
+      {touched.confirmPassword && errors.confirmPassword && <p className="error-text">{errors.confirmPassword}</p>}
     </div>
   );
 }

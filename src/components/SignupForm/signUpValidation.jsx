@@ -17,7 +17,7 @@ export const signUpValidation = [
       .required("Email is required"),
   }),
   Yup.object({
-    city: Yup.string().required("City is required"),
+    image: Yup.string().required("Image is required"),
   }),
   Yup.object({
     password: Yup.string()
